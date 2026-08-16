@@ -199,7 +199,3 @@ A nice way to watch the pipeline actually click through **"Save for Later"** in 
 | **Explicit confirmation** | Nothing writes to a shared tool (Jira, Zephyr) without explicit, per-action user confirmation. |
 
 ---
-
-## 📄 License
-
-*(add your license here)*
