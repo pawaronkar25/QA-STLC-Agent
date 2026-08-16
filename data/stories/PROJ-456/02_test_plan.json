@@ -1,0 +1,38 @@
+{
+  "source_issue_key": "PROJ-456",
+  "test_strategy": "## Approach\nPlan functional and API-level verification for CSV order export from Order History. All requirements are inferred pending AC \u2014 prioritize confirming export trigger, CSV content fields, and auth boundary. Defer format-precision assertions until product specifies CSV layout.\n\n## Prioritized test scenarios\n\n| Priority | Scenario ID | Scenario | Requirement IDs | Notes |\n|----------|-------------|----------|-----------------|-------|\n| P1 | SCN-001 | Logged-in user exports order history and receives a CSV download | REQ-001, REQ-002 | Entry point TBD (button vs menu) |\n| P1 | SCN-002 | CSV contains order date column/field for each order | REQ-003 | Date format TBD |\n| P1 | SCN-003 | CSV contains items information for each order | REQ-004 | Structure TBD |\n| P1 | SCN-004 | CSV contains order total for each order | REQ-005 | |\n| P1 | SCN-005 | CSV contains order status for each order | REQ-006 | |\n| P1 | SCN-006 | User cannot export another user's order history | REQ-007 | Security / auth |\n| P2 | SCN-007 | User with no orders attempts export | REQ-001 | Behavior undefined \u2014 expect empty file or message |\n| P2 | SCN-008 | Export initiated from Order History page only (not other pages) | REQ-001 | Scope from description |\n| P3 | SCN-009 | Large order history export completes within acceptable time | REQ-001 | Performance \u2014 criteria undefined |\n",
+  "test_scope": "**In scope**\n- CSV export of user's order history from Order History page (REQ-001, REQ-002)\n- Required fields: date, items, total, status (REQ-003 through REQ-006)\n- Auth boundary: own orders only (REQ-007)\n\n**Out of scope**\n- Non-CSV formats\n- PROJ-410 redesign beyond export feature\n- Admin cross-user export\n- Mobile app (not specified in story)\n- SCN-009 performance until criteria defined",
+  "test_types": [
+    "functional",
+    "API",
+    "security",
+    "regression"
+  ],
+  "entry_criteria": [
+    "01_requirement_analysis.json reviewed; inferred requirements acknowledged by product",
+    "Order History page available in test environment",
+    "Logged-in test user with known order history seed data",
+    "Second test user for negative auth check (SCN-006)",
+    "Product/design decision on export UI control (button vs menu)"
+  ],
+  "exit_criteria": [
+    "P1 scenarios executed or deferred with documented reason",
+    "Every REQ-001 through REQ-007 mapped to scenario outcome",
+    "Inferred requirements flagged in results pending BA sign-off",
+    "No open critical defects on P1 without waiver"
+  ],
+  "resource_requirements": [
+    "QA tester with account area access",
+    "Two test user accounts with distinct order histories",
+    "Seed orders with varied status, items, and dates",
+    "Browser download folder access to inspect CSV output"
+  ],
+  "schedule_estimate": "3-4 tester-days pending product clarification on AC and CSV format",
+  "risks_and_mitigations": [
+    "All requirements inferred \u2014 mitigate: obtain BA confirmation before treating passes as release-ready",
+    "CSV format undefined \u2014 mitigate: validate presence of required data elements, not exact column layout",
+    "Export UI undefined \u2014 mitigate: document actual control used; defer layout defects to design",
+    "PROJ-410 dependency \u2014 mitigate: confirm Order History page build includes export feature",
+    "PII in export \u2014 mitigate: include SCN-006 auth test; handle CSV files securely in test env"
+  ]
+}

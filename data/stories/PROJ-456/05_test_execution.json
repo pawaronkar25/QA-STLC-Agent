@@ -1,0 +1,11 @@
+{
+  "source_issue_key": "PROJ-456",
+  "execution_results": [],
+  "pass_count": 0,
+  "fail_count": 0,
+  "blocked_count": 0,
+  "skipped_count": 0,
+  "defects_found": [],
+  "execution_notes": "No test cases executed yet. Story lacks acceptance criteria; requirements are inferred. Execute TC-001 through TC-008 after product clarifies CSV format and export UI. Record only real execution evidence.",
+  "executed_by": null
+}

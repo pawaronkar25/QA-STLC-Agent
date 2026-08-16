@@ -1,0 +1,47 @@
+{
+  "source_issue_key": "PROJ-456",
+  "environment_name": "staging",
+  "environment_url": "https://staging.example.com/account/orders",
+  "setup_steps": [
+    "Confirm PROJ-456 export feature deployed to staging Order History page.",
+    "Coordinate with PROJ-410 Order History redesign branch if page layout differs.",
+    "Seed User A (qa-export-a@example.com) with 3+ orders: varied dates, statuses, multi-item order.",
+    "Seed User B (qa-export-b@example.com) with distinct orders for auth isolation (TC-006).",
+    "Seed User C (qa-export-empty@example.com) with zero orders (TC-007).",
+    "Confirm export trigger implemented (button or menu) and document for testers.",
+    "Verify browser allows CSV downloads in test environment."
+  ],
+  "prerequisites": [
+    "Staging account area and Order History page reachable.",
+    "PROJ-410 Order History page includes or will include export entry point.",
+    "TBD \u2014 confirm with team: actual staging URL for Order History.",
+    "Product/design decision on export UI control (button vs menu).",
+    "BA confirmation on inferred requirements before release sign-off.",
+    "Test order seeding API or admin tool available."
+  ],
+  "configuration_details": {
+    "feature_flags": {
+      "order_history_csv_export": "enabled"
+    },
+    "api_endpoints": {
+      "order_history_page": "https://staging.example.com/account/orders"
+    },
+    "browser_device_matrix": [
+      "Chrome (latest) \u2014 desktop"
+    ],
+    "roles_required": [
+      "logged_in_customer"
+    ]
+  },
+  "test_data_requirements": [
+    "qa-export-a@example.com \u2014 orders with known dates, items, totals, statuses.",
+    "qa-export-b@example.com \u2014 at least one order not belonging to User A.",
+    "qa-export-empty@example.com \u2014 no orders."
+  ],
+  "validation_checklist": [
+    "Order History page loads for seeded User A.",
+    "Export control visible on Order History page.",
+    "Export produces downloadable CSV for User A.",
+    "User B and empty user accounts authenticate successfully."
+  ]
+}

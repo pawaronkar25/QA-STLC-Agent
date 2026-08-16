@@ -1,0 +1,322 @@
+{
+  "source_issue_key": "PROJ-123",
+  "test_cases": [
+    {
+      "test_case_id": "TC-001",
+      "scenario_id": "SCN-001",
+      "title": "Save for Later moves cart item to Saved section",
+      "preconditions": [
+        "User is on web checkout cart page in staging",
+        "Active cart contains at least one line item with Save for Later control visible"
+      ],
+      "steps": [
+        "Note the product name/SKU of the first cart line item",
+        "Click Save for Later on that line item",
+        "Scroll to or locate the Saved for Later section on the cart page"
+      ],
+      "expected_result": "The item appears under Saved for Later and is no longer listed in the active cart line items.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "test_case_id": "TC-002",
+      "scenario_id": "SCN-002",
+      "title": "Saved item is excluded from cart total",
+      "preconditions": [
+        "User is on web checkout cart page",
+        "Active cart contains at least two line items with known unit prices",
+        "Cart subtotal/total is visible"
+      ],
+      "steps": [
+        "Record the displayed cart total and count of active cart line items",
+        "Click Save for Later on one line item",
+        "Review the active cart line list and displayed cart total"
+      ],
+      "expected_result": "The saved item is removed from the active cart list and the cart total decreases by that item's line amount.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-002"
+      ]
+    },
+    {
+      "test_case_id": "TC-003",
+      "scenario_id": "SCN-003",
+      "title": "Cart count and total update after save-for-later",
+      "preconditions": [
+        "User is on web checkout cart page with at least two items in the active cart",
+        "Cart displays item count indicator (badge or line count) if applicable"
+      ],
+      "steps": [
+        "Record active cart item count and cart total",
+        "Save one item for later",
+        "Compare active cart item count and cart total to recorded values"
+      ],
+      "expected_result": "Active cart item count decreases by 1 and cart total matches the sum of remaining active cart lines.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-008"
+      ]
+    },
+    {
+      "test_case_id": "TC-004",
+      "scenario_id": "SCN-004",
+      "title": "Logged-in user saved items persist after re-login on different browser",
+      "preconditions": [
+        "Logged-in test user account available in staging",
+        "Second browser or private/incognito window available",
+        "User has at least one item saved for later in Browser A"
+      ],
+      "steps": [
+        "In Browser A, log in and save an item for later; note the saved item SKU",
+        "Log out in Browser A",
+        "Open Browser B and log in with the same user account",
+        "Navigate to the cart page and open Saved for Later"
+      ],
+      "expected_result": "The item saved in Browser A is listed in Saved for Later in Browser B.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-003"
+      ]
+    },
+    {
+      "test_case_id": "TC-005",
+      "scenario_id": "SCN-005",
+      "title": "Logged-in user can save exactly five items",
+      "preconditions": [
+        "Logged-in test user with empty Saved for Later list (or reset saved items)",
+        "At least five distinct items available to add to cart"
+      ],
+      "steps": [
+        "Add five different items to the cart",
+        "Save each item for later one at a time until five items are in Saved for Later",
+        "Confirm Saved for Later shows five items"
+      ],
+      "expected_result": "All five save actions succeed and Saved for Later contains five items.",
+      "priority": "P1",
+      "case_type": "edge",
+      "requirement_ids": [
+        "REQ-005"
+      ]
+    },
+    {
+      "test_case_id": "TC-006",
+      "scenario_id": "SCN-005",
+      "title": "Sixth save attempt is blocked with error message",
+      "preconditions": [
+        "Logged-in test user already has five items in Saved for Later",
+        "At least one additional item is in the active cart"
+      ],
+      "steps": [
+        "Attempt to click Save for Later on an active cart item",
+        "Observe UI response and any error message"
+      ],
+      "expected_result": "The item remains in the active cart, Saved for Later count stays at five, and an error message is displayed (exact copy not specified in story).",
+      "priority": "P1",
+      "case_type": "negative",
+      "requirement_ids": [
+        "REQ-005"
+      ]
+    },
+    {
+      "test_case_id": "TC-007",
+      "scenario_id": "SCN-006",
+      "title": "Price-change notice appears before adding saved item to cart",
+      "preconditions": [
+        "Logged-in or guest user with a saved item in Saved for Later",
+        "Test SKU price can be increased in staging while item is saved",
+        "Saved item is in stock"
+      ],
+      "steps": [
+        "Increase the catalog price for the saved item's SKU via staging admin or test hook",
+        "On cart page, click Move to Cart for that saved item",
+        "Observe whether a price-change notice appears before the item joins the active cart"
+      ],
+      "expected_result": "A price-change notice is shown before the item is added to the active cart; item is not added until the notice flow is completed.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "test_case_id": "TC-008",
+      "scenario_id": "SCN-007",
+      "title": "Out-of-stock saved item has disabled Move to Cart with tooltip",
+      "preconditions": [
+        "User has an item in Saved for Later",
+        "Test SKU can be set to out-of-stock in staging while item remains saved"
+      ],
+      "steps": [
+        "Set the saved item's SKU to out-of-stock in staging",
+        "Refresh the cart page",
+        "Locate Move to Cart for the saved item",
+        "Hover or focus the disabled control to reveal tooltip text"
+      ],
+      "expected_result": "Move to Cart is disabled and an explanatory tooltip is visible (exact wording not specified in story).",
+      "priority": "P1",
+      "case_type": "negative",
+      "requirement_ids": [
+        "REQ-007"
+      ]
+    },
+    {
+      "test_case_id": "TC-009",
+      "scenario_id": "SCN-008",
+      "title": "Move to Cart adds eligible saved item back to active cart",
+      "preconditions": [
+        "User has at least one saved item that is in stock with unchanged price",
+        "Active cart may be empty or contain other items"
+      ],
+      "steps": [
+        "On cart page, click Move to Cart for the eligible saved item",
+        "Complete any prompts if none appear for unchanged price",
+        "Review active cart line items and Saved for Later section"
+      ],
+      "expected_result": "Item appears in the active cart and is removed from Saved for Later.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-009",
+        "REQ-008"
+      ]
+    },
+    {
+      "test_case_id": "TC-010",
+      "scenario_id": "SCN-009",
+      "title": "Cart total and count update after move-back to cart",
+      "preconditions": [
+        "User has one saved in-stock item with known price",
+        "Active cart total and item count are visible"
+      ],
+      "steps": [
+        "Record active cart item count and cart total",
+        "Move the saved item back to the active cart",
+        "Compare cart total and item count to pre-move values"
+      ],
+      "expected_result": "Active cart item count increases by 1 and cart total increases by the item's line price.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-008"
+      ]
+    },
+    {
+      "test_case_id": "TC-011",
+      "scenario_id": "SCN-011",
+      "title": "Saved items persist in UI after page refresh (API integration)",
+      "preconditions": [
+        "Logged-in test user in staging",
+        "Browser dev tools or API access to verify PROJ-118 saved-items endpoint",
+        "At least one item saved for later"
+      ],
+      "steps": [
+        "Save an item for later while logged in",
+        "Optional: inspect network call to saved-items persistence endpoint for success response",
+        "Hard refresh the cart page",
+        "Compare Saved for Later list to pre-refresh state"
+      ],
+      "expected_result": "Saved item remains in Saved for Later after refresh, consistent with successful backend persistence.",
+      "priority": "P2",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-003"
+      ]
+    },
+    {
+      "test_case_id": "TC-012",
+      "scenario_id": "SCN-012",
+      "title": "Cart and checkout work without using Save for Later",
+      "preconditions": [
+        "User on web checkout cart with items in active cart only",
+        "Save for Later feature present but not used in this test"
+      ],
+      "steps": [
+        "Add items to cart and proceed through checkout through payment step or defined checkout milestone in staging",
+        "Do not click Save for Later or Move to Cart"
+      ],
+      "expected_result": "Standard cart and checkout flow completes without errors attributable to Save for Later changes.",
+      "priority": "P2",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-008"
+      ]
+    }
+  ],
+  "traceability_matrix": [
+    {
+      "requirement_id": "REQ-001",
+      "test_case_ids": [
+        "TC-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "test_case_ids": [
+        "TC-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "test_case_ids": [
+        "TC-004",
+        "TC-011"
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "test_case_ids": []
+    },
+    {
+      "requirement_id": "REQ-005",
+      "test_case_ids": [
+        "TC-005",
+        "TC-006"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "test_case_ids": [
+        "TC-007"
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "test_case_ids": [
+        "TC-008"
+      ]
+    },
+    {
+      "requirement_id": "REQ-008",
+      "test_case_ids": [
+        "TC-003",
+        "TC-009",
+        "TC-010",
+        "TC-012"
+      ]
+    },
+    {
+      "requirement_id": "REQ-009",
+      "test_case_ids": [
+        "TC-009"
+      ]
+    }
+  ],
+  "coverage_summary": "Expanded 11 of 13 scenarios into 12 test cases. SCN-010 (guest session clear) and SCN-013 (guest 5-item limit) blocked pending product clarification. REQ-004 has no test cases until SCN-010 is unblocked. All other in-scope requirements REQ-001 through REQ-009 except REQ-004 are covered. Error message, tooltip, and notice copy assertions are behavioral only due to unspecified copy in the story.",
+  "automation_candidates": [
+    "TC-001",
+    "TC-003",
+    "TC-004",
+    "TC-011",
+    "TC-012"
+  ],
+  "blocked_scenarios": [
+    "SCN-010: Cannot define guest session-end steps \u2014 session-end trigger undefined in Phase 1 (REQ-004).",
+    "SCN-013: Cannot define guest 5-item limit cases \u2014 product has not confirmed guest limit scope (REQ-005)."
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "source_issue_key": "PROJ-456",
+  "test_cases": [
+    {
+      "test_case_id": "TC-001",
+      "scenario_id": "SCN-001",
+      "title": "Logged-in user downloads order history CSV",
+      "preconditions": [
+        "Logged-in user on Order History page",
+        "User has at least one past order"
+      ],
+      "steps": [
+        "Locate export control (button or menu per implemented design)",
+        "Trigger export",
+        "Wait for file download"
+      ],
+      "expected_result": "A CSV file downloads successfully.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-001",
+        "REQ-002"
+      ]
+    },
+    {
+      "test_case_id": "TC-002",
+      "scenario_id": "SCN-002",
+      "title": "CSV includes order date for each order",
+      "preconditions": [
+        "User exported CSV with known seed orders and dates"
+      ],
+      "steps": [
+        "Open downloaded CSV",
+        "Verify order date field present for each order record"
+      ],
+      "expected_result": "Each order row includes an order date value (format per product spec TBD).",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-003"
+      ]
+    },
+    {
+      "test_case_id": "TC-003",
+      "scenario_id": "SCN-003",
+      "title": "CSV includes items for each order",
+      "preconditions": [
+        "Seed order contains multiple line items",
+        "CSV exported"
+      ],
+      "steps": [
+        "Open CSV",
+        "Locate items representation for seeded order"
+      ],
+      "expected_result": "Items information for the order is present (structure TBD \u2014 flag if ambiguous).",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-004"
+      ]
+    },
+    {
+      "test_case_id": "TC-004",
+      "scenario_id": "SCN-004",
+      "title": "CSV includes order total for each order",
+      "preconditions": [
+        "Seed orders with known totals",
+        "CSV exported"
+      ],
+      "steps": [
+        "Open CSV",
+        "Compare total field to known order total"
+      ],
+      "expected_result": "Order total matches seeded data for each order row.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-005"
+      ]
+    },
+    {
+      "test_case_id": "TC-005",
+      "scenario_id": "SCN-005",
+      "title": "CSV includes order status for each order",
+      "preconditions": [
+        "Seed orders with known statuses",
+        "CSV exported"
+      ],
+      "steps": [
+        "Open CSV",
+        "Verify status field for each order"
+      ],
+      "expected_result": "Order status present and matches seeded status values.",
+      "priority": "P1",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-006"
+      ]
+    },
+    {
+      "test_case_id": "TC-006",
+      "scenario_id": "SCN-006",
+      "title": "User cannot access another user's orders in export",
+      "preconditions": [
+        "User A and User B with distinct order histories"
+      ],
+      "steps": [
+        "Log in as User A and export CSV",
+        "Verify exported content contains only User A orders",
+        "Repeat as User B"
+      ],
+      "expected_result": "Export contains only orders belonging to the authenticated user.",
+      "priority": "P1",
+      "case_type": "negative",
+      "requirement_ids": [
+        "REQ-007"
+      ]
+    },
+    {
+      "test_case_id": "TC-007",
+      "scenario_id": "SCN-007",
+      "title": "Export with zero orders",
+      "preconditions": [
+        "Logged-in user with no order history"
+      ],
+      "steps": [
+        "Navigate to Order History",
+        "Trigger export"
+      ],
+      "expected_result": "System handles empty history predictably (empty CSV or user message \u2014 behavior TBD).",
+      "priority": "P2",
+      "case_type": "edge",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    {
+      "test_case_id": "TC-008",
+      "scenario_id": "SCN-008",
+      "title": "Export control not available off Order History page",
+      "preconditions": [
+        "Logged-in user on a non-Order-History account page"
+      ],
+      "steps": [
+        "Navigate pages outside Order History",
+        "Look for export control"
+      ],
+      "expected_result": "Export is only offered from Order History page per story scope.",
+      "priority": "P2",
+      "case_type": "positive",
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    }
+  ],
+  "traceability_matrix": [
+    {
+      "requirement_id": "REQ-001",
+      "test_case_ids": [
+        "TC-001",
+        "TC-007",
+        "TC-008"
+      ]
+    },
+    {
+      "requirement_id": "REQ-002",
+      "test_case_ids": [
+        "TC-001"
+      ]
+    },
+    {
+      "requirement_id": "REQ-003",
+      "test_case_ids": [
+        "TC-002"
+      ]
+    },
+    {
+      "requirement_id": "REQ-004",
+      "test_case_ids": [
+        "TC-003"
+      ]
+    },
+    {
+      "requirement_id": "REQ-005",
+      "test_case_ids": [
+        "TC-004"
+      ]
+    },
+    {
+      "requirement_id": "REQ-006",
+      "test_case_ids": [
+        "TC-005"
+      ]
+    },
+    {
+      "requirement_id": "REQ-007",
+      "test_case_ids": [
+        "TC-006"
+      ]
+    }
+  ],
+  "coverage_summary": "8 test cases from 8 scenarios. SCN-009 (performance) blocked \u2014 criteria undefined. All inferred REQ-001 through REQ-007 covered. CSV layout assertions deferred pending AC.",
+  "automation_candidates": [
+    "TC-001",
+    "TC-004",
+    "TC-005",
+    "TC-006"
+  ],
+  "blocked_scenarios": [
+    "SCN-009: Performance criteria undefined \u2014 cannot set concrete thresholds or load profile."
+  ]
+}

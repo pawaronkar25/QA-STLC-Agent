@@ -1,0 +1,66 @@
+{
+  "issue_key": "PROJ-123",
+  "summary": "Add 'Save for Later' option to shopping cart items",
+  "description": "As a shopper, I want to move an item from my active cart to a 'Saved for Later' section, so that I can keep browsing without losing items I'm not ready to buy yet.\n\nContext:\n- This applies to the web checkout flow only (mobile app is a separate epic).\n- Saved items should persist across sessions for logged-in users, but only for the current session for guests.\n- A user can save a maximum of 5 items at a time.\n- If a saved item's price changes while it's saved, the user should see a notice when they move it back to the cart.\n- Out of stock items cannot be moved back to the cart from Saved for Later; the user should see a disabled 'Move to Cart' button with a tooltip explaining why.",
+  "acceptance_criteria": "1. Given an item in the active cart, when the user clicks 'Save for Later', then the item moves to a 'Saved for Later' section and is removed from the cart total.\n2. Given a logged-in user with saved items, when they log back in from a different device, then their saved items are still present.\n3. Given a guest user with saved items, when their session ends, then saved items are cleared.\n4. Given 5 items already saved, when the user tries to save a 6th, then they see an error message and the action is blocked.\n5. Given a saved item whose price has changed, when the user clicks 'Move to Cart', then a price-change notice is shown before the item is added.\n6. Given a saved item that is now out of stock, then the 'Move to Cart' button is disabled with an explanatory tooltip.\n7. Cart totals and item counts must update correctly after every save/move-back action.",
+  "priority": "High",
+  "status": "In Progress",
+  "assignee": "Priya Nair",
+  "reporter": "Marcus Webb",
+  "labels": [
+    "checkout",
+    "cart",
+    "frontend"
+  ],
+  "components": [
+    "Web Checkout"
+  ],
+  "comments": [
+    {
+      "author": "Marcus Webb",
+      "body": "Confirmed with product: 5-item limit applies per user, not per session, for logged-in users.",
+      "created": "2026-08-01T10:15:00Z"
+    },
+    {
+      "author": "Priya Nair",
+      "body": "Backend endpoint for saved-items persistence is done (see PROJ-118). Frontend work is what's left here.",
+      "created": "2026-08-04T14:32:00Z"
+    }
+  ],
+  "subtasks": [
+    {
+      "key": "PROJ-124",
+      "summary": "Build Saved for Later UI section",
+      "status": "In Progress"
+    },
+    {
+      "key": "PROJ-125",
+      "summary": "Implement 5-item limit validation",
+      "status": "To Do"
+    },
+    {
+      "key": "PROJ-126",
+      "summary": "Handle price-change notice on move-to-cart",
+      "status": "To Do"
+    }
+  ],
+  "linked_issues": [
+    {
+      "key": "PROJ-118",
+      "type": "relates to",
+      "summary": "Backend: persist saved-for-later items for logged-in users"
+    },
+    {
+      "key": "PROJ-099",
+      "type": "blocks",
+      "summary": "Cart redesign epic"
+    }
+  ],
+  "attachments": [
+    {
+      "filename": "saved-for-later-mockup.png",
+      "url": "https://example.atlassian.net/attachments/10021"
+    }
+  ],
+  "warnings": []
+}

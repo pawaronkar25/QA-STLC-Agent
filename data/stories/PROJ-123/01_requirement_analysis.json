@@ -1,0 +1,86 @@
+{
+  "source_issue_key": "PROJ-123",
+  "testable_requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "description": "When the user clicks Save for Later on an active cart item, the item appears in the Saved for Later section.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Verify UI state: item listed under Saved for Later."
+    },
+    {
+      "requirement_id": "REQ-002",
+      "description": "When an item is saved for later, it is removed from the active cart and excluded from the cart total.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Compare cart line items and displayed total before and after save."
+    },
+    {
+      "requirement_id": "REQ-003",
+      "description": "For a logged-in user, saved items persist after logout and login from a different device.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Requires test accounts and cross-device or cross-browser session check."
+    },
+    {
+      "requirement_id": "REQ-004",
+      "description": "For a guest user, saved items are cleared when the session ends.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Session end criteria must be agreed (see ambiguities)."
+    },
+    {
+      "requirement_id": "REQ-005",
+      "description": "When a logged-in user already has 5 saved items, attempting to save a 6th item is blocked and an error message is shown.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Comment confirms limit is per user for logged-in users."
+    },
+    {
+      "requirement_id": "REQ-006",
+      "description": "When a saved item price has changed, clicking Move to Cart shows a price-change notice before the item is added to the cart.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Verify notice content shows old vs new price if specified by design."
+    },
+    {
+      "requirement_id": "REQ-007",
+      "description": "When a saved item is out of stock, the Move to Cart control is disabled and an explanatory tooltip is shown.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Verify control disabled state and tooltip on hover/focus."
+    },
+    {
+      "requirement_id": "REQ-008",
+      "description": "After every save-for-later or move-back action, cart totals and item counts reflect the updated cart and saved lists.",
+      "source": "acceptance_criteria",
+      "testability_notes": "Apply to both directions of movement between active cart and Saved for Later."
+    },
+    {
+      "requirement_id": "REQ-009",
+      "description": "Eligible saved items can be moved back to the active cart using Move to Cart when in stock (and after any required price-change acknowledgment).",
+      "source": "description",
+      "testability_notes": "Happy-path move-back implied by AC items 5-6; exact flow when price unchanged not spelled out in AC."
+    }
+  ],
+  "ambiguities_flagged": [
+    "Guest session end trigger is undefined (browser close, timeout, explicit logout) for clearing saved items (REQ-004).",
+    "Exact error message copy for the 6th saved item is not specified (REQ-005).",
+    "Whether the 5-item limit for guest users is per session or per user is not stated; comment clarifies logged-in users only (REQ-005).",
+    "Price-change notice format and required content (old price, new price, confirmation control) are not specified (REQ-006).",
+    "Out-of-stock tooltip exact wording is not specified (REQ-007).",
+    "Move-to-cart happy path when price is unchanged is not explicitly covered in acceptance criteria (REQ-009).",
+    "Saved for Later UI layout and control placement deferred to mockup (attachment) \u2014 not fully specified in text."
+  ],
+  "risk_areas": [
+    "Authentication and session handling \u2014 guest vs logged-in persistence rules (labels: checkout, cart; AC 2-3).",
+    "Cart total and pricing accuracy \u2014 saved/move-back flows must not corrupt totals (AC 7, REQ-006).",
+    "Frontend checkout regression \u2014 component: Web Checkout; cart UI changes may affect existing checkout paths.",
+    "Backend integration \u2014 comment references PROJ-118 persistence endpoint; frontend depends on API correctness."
+  ],
+  "assumptions": [],
+  "out_of_scope": [
+    "Mobile app checkout \u2014 description states mobile is a separate epic.",
+    "Cart redesign epic scope (PROJ-099) beyond Save for Later behavior defined in this story."
+  ],
+  "dependencies": [
+    "PROJ-118 \u2014 backend persistence for saved-for-later items (linked issue; comment: endpoint done).",
+    "PROJ-099 \u2014 Cart redesign epic (linked issue, type: blocks).",
+    "PROJ-124 \u2014 Build Saved for Later UI section (subtask).",
+    "PROJ-125 \u2014 Implement 5-item limit validation (subtask).",
+    "PROJ-126 \u2014 Handle price-change notice on move-to-cart (subtask)."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "source_issue_key": "PROJ-456",
+  "test_summary": "PROJ-456 (CSV order history export) STLC planning complete. Acceptance criteria missing \u2014 seven inferred requirements flagged for BA confirmation. Eight test cases defined; zero executed.",
+  "metrics": {
+    "total_planned_test_cases": 8,
+    "total_executed": 0,
+    "pass_count": 0,
+    "fail_count": 0,
+    "blocked_count": 0,
+    "skipped_count": 0,
+    "pass_rate_executed": null,
+    "defect_count": 0,
+    "p1_test_cases_planned": 6,
+    "p1_test_cases_executed": 0,
+    "requirements_total": 7,
+    "requirements_passed": 0,
+    "requirements_failed": 0,
+    "requirements_not_run": 7,
+    "requirements_blocked": 0,
+    "requirements_inferred": 7,
+    "requirement_coverage": {
+      "REQ-001": "not_run",
+      "REQ-002": "not_run",
+      "REQ-003": "not_run",
+      "REQ-004": "not_run",
+      "REQ-005": "not_run",
+      "REQ-006": "not_run",
+      "REQ-007": "not_run"
+    }
+  },
+  "lessons_learned": [
+    "Missing AC forced inferred requirements with explicit confirmation flags.",
+    "Ambiguities (button vs menu, CSV layout) limit precise assertions until product confirms."
+  ],
+  "sign_off_recommendation": "NO-GO: Zero tests executed; all requirements inferred pending BA confirmation. Add acceptance criteria, run P1 cases TC-001 through TC-006, update Phase 5, re-close.",
+  "open_items": [
+    "Add acceptance criteria to PROJ-456 in Jira.",
+    "Product decision: export button vs menu; CSV column spec.",
+    "Execute P1 tests TC-001 through TC-006 on staging.",
+    "Assign story owner (currently Unassigned)."
+  ],
+  "artifacts_delivered": [
+    "data/stories/PROJ-456/00_user_story.json",
+    "data/stories/PROJ-456/01_requirement_analysis.json",
+    "data/stories/PROJ-456/02_test_plan.json",
+    "data/stories/PROJ-456/03_test_cases.json",
+    "data/stories/PROJ-456/04_test_environment.json",
+    "data/stories/PROJ-456/05_test_execution.json",
+    "data/stories/PROJ-456/06_test_closure.json"
+  ]
+}

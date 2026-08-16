@@ -1,0 +1,55 @@
+{
+  "source_issue_key": "PROJ-123",
+  "test_summary": "STLC artifacts were produced for PROJ-123 (Save for Later on web checkout) through Phase 5, but no test cases were executed on staging. Phase 5 records zero results; test planning defined 12 cases (TC-001 through TC-012) covering REQ-001 through REQ-009 except REQ-004 (blocked). Exit criteria from the test plan are not met.",
+  "metrics": {
+    "total_planned_test_cases": 12,
+    "total_executed": 0,
+    "pass_count": 0,
+    "fail_count": 0,
+    "blocked_count": 0,
+    "skipped_count": 0,
+    "pass_rate_executed": null,
+    "defect_count": 0,
+    "p1_test_cases_planned": 10,
+    "p1_test_cases_executed": 0,
+    "requirements_total": 9,
+    "requirements_passed": 0,
+    "requirements_failed": 0,
+    "requirements_not_run": 8,
+    "requirements_blocked": 1,
+    "requirements_inferred": 0,
+    "requirement_coverage": {
+      "REQ-001": "not_run",
+      "REQ-002": "not_run",
+      "REQ-003": "not_run",
+      "REQ-004": "blocked_no_test_case",
+      "REQ-005": "not_run",
+      "REQ-006": "not_run",
+      "REQ-007": "not_run",
+      "REQ-008": "not_run",
+      "REQ-009": "not_run"
+    }
+  },
+  "lessons_learned": [
+    "Complete STLC planning surfaced 7 ambiguities before execution, including guest session-end and unspecified UI copy.",
+    "Blocking SCN-010/SCN-013 in Phase 3 prevented inventing test cases for REQ-004.",
+    "Phase 5 placeholder avoids fabricated results; closure reflects incomplete execution."
+  ],
+  "sign_off_recommendation": "NO-GO: Zero test cases executed (05_test_execution.json empty). P1 cases TC-001 through TC-010 not run. Complete staging execution per 04_test_environment.json, update Phase 5, then re-run closure.",
+  "open_items": [
+    "Execute P1 test cases TC-001 through TC-010 on staging and record results in 05_test_execution.json.",
+    "Execute P2 test cases TC-011 and TC-012 or formally defer with reason.",
+    "SCN-010 / REQ-004: guest session-end trigger undefined.",
+    "SCN-013: guest 5-item save limit scope undefined.",
+    "Confirm staging URL and PROJ-118 API path (TBD in 04_test_environment.json)."
+  ],
+  "artifacts_delivered": [
+    "data/stories/PROJ-123/00_user_story.json",
+    "data/stories/PROJ-123/01_requirement_analysis.json",
+    "data/stories/PROJ-123/02_test_plan.json",
+    "data/stories/PROJ-123/03_test_cases.json",
+    "data/stories/PROJ-123/04_test_environment.json",
+    "data/stories/PROJ-123/05_test_execution.json",
+    "data/stories/PROJ-123/06_test_closure.json"
+  ]
+}

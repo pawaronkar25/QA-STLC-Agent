@@ -1,0 +1,36 @@
+{
+  "issue_key": "PROJ-456",
+  "summary": "Allow users to export their order history as CSV",
+  "description": "Users have asked for a way to download their past orders. Should include order date, items, total, and status. Needs to work from the 'Order History' page.\n\nNo specific format requirements given by product yet \u2014 check with design if we need a button vs a menu option.",
+  "acceptance_criteria": null,
+  "priority": "Medium",
+  "status": "To Do",
+  "assignee": "Unassigned",
+  "reporter": "Elena Vasquez",
+  "labels": [
+    "account",
+    "export"
+  ],
+  "components": [],
+  "comments": [
+    {
+      "author": "Elena Vasquez",
+      "body": "Adding this based on 3 support tickets this month asking for order export.",
+      "created": "2026-08-10T09:00:00Z"
+    }
+  ],
+  "subtasks": [],
+  "linked_issues": [
+    {
+      "key": "PROJ-410",
+      "type": "relates to",
+      "summary": "Order History page redesign"
+    }
+  ],
+  "attachments": [],
+  "warnings": [
+    "Acceptance Criteria missing",
+    "Assignee not set",
+    "Components field empty"
+  ]
+}

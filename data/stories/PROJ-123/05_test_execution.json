@@ -1,0 +1,11 @@
+{
+  "source_issue_key": "PROJ-123",
+  "execution_results": [],
+  "pass_count": 0,
+  "fail_count": 0,
+  "blocked_count": 0,
+  "skipped_count": 0,
+  "defects_found": [],
+  "execution_notes": "No test cases executed yet. Staging environment (04_test_environment.json) was not run against a live deployment in this session. Execute TC-001 through TC-012 manually on staging per 03_test_cases.json, then update this artifact with observed pass/fail/blocked/skipped results and evidence notes. SCN-010 and SCN-013 remain blocked from Phase 3 (no TC assigned). Do not infer outcomes \u2014 record only real execution evidence.",
+  "executed_by": null
+}

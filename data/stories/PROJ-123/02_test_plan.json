@@ -1,0 +1,44 @@
+{
+  "source_issue_key": "PROJ-123",
+  "test_strategy": "## Approach\nFocus on web checkout cart UI functional flows for Save for Later, with integration checks against the PROJ-118 persistence API for logged-in users. Prioritize cart total accuracy and session behavior (guest vs logged-in). Defer guest session-end testing until session-end definition is agreed.\n\n## Prioritized test scenarios\n\n| Priority | Scenario ID | Scenario | Requirement IDs | Notes |\n|----------|-------------|----------|-----------------|-------|\n| P1 | SCN-001 | Save for Later moves an active cart line item into the Saved for Later section | REQ-001 | Core happy path; verify UI section populated |\n| P1 | SCN-002 | Saving an item removes it from the active cart line list and cart total | REQ-002 | Pair with SCN-001; compare before/after totals |\n| P1 | SCN-003 | Cart item counts and totals update correctly after save-for-later | REQ-008 | Validates count + total consistency on save |\n| P1 | SCN-004 | Logged-in user sees saved items after re-login on a different browser/device | REQ-003 | Depends on PROJ-118 backend; cross-session check |\n| P1 | SCN-005 | Logged-in user blocked from saving a 6th item; error message displayed | REQ-005 | Exact copy TBD per Phase 1 ambiguity |\n| P1 | SCN-006 | Move to Cart shows price-change notice before adding item when price changed | REQ-006 | Notice format TBD; verify acknowledgment gate |\n| P1 | SCN-007 | Move to Cart disabled with explanatory tooltip when saved item is out of stock | REQ-007 | Tooltip copy TBD |\n| P1 | SCN-008 | Eligible saved item moves back to active cart via Move to Cart (in stock, no price change) | REQ-009, REQ-008 | Happy-path move-back; totals must update |\n| P1 | SCN-009 | Cart totals and counts update correctly after move-back to cart | REQ-008 | Can execute with SCN-008; explicit total/count assertion |\n| P2 | SCN-010 | Guest user saved items cleared when session ends | REQ-004 | Blocked until session-end trigger defined (Phase 1 ambiguity) |\n| P2 | SCN-011 | Backend/API: saved items for logged-in user match UI after page refresh | REQ-003 | Integration with PROJ-118 persistence endpoint |\n| P2 | SCN-012 | Regression: existing cart and checkout flow still works without using Save for Later | REQ-008 | Risk: frontend checkout regression |\n| P3 | SCN-013 | Guest user 5-item save limit behavior (if product confirms same rule as logged-in) | REQ-005 | Deferred \u2014 guest limit scope undefined in story |\n",
+  "test_scope": "**In scope**\n- Web checkout Save for Later UI: save, move-back, section visibility (REQ-001, REQ-002, REQ-009)\n- Cart total and item count updates on save and move-back (REQ-008)\n- Logged-in persistence across sessions/devices (REQ-003)\n- 5-item save limit for logged-in users (REQ-005)\n- Price-change notice on move-to-cart (REQ-006)\n- Out-of-stock move-to-cart disabled state and tooltip (REQ-007)\n- Guest session clearing of saved items (REQ-004) \u2014 planned as P2 pending session definition\n\n**Out of scope**\n- Mobile app checkout (separate epic per Phase 1)\n- Full PROJ-099 cart redesign epic beyond Save for Later behavior in this story\n- Performance/load testing (not required by story)\n- Guest 5-item limit until product clarifies (SCN-013 deferred)\n",
+  "test_types": [
+    "functional",
+    "integration",
+    "regression",
+    "smoke"
+  ],
+  "entry_criteria": [
+    "01_requirement_analysis.json exists and reviewed for PROJ-123",
+    "Staging (or QA) web checkout environment available with cart feature enabled",
+    "PROJ-118 saved-items persistence endpoint deployed and reachable in target environment",
+    "Test accounts: at least one logged-in user; guest session testing approach available",
+    "Ability to seed cart with multiple items and manipulate price/stock state for test SKUs",
+    "Design mockup (saved-for-later-mockup.png) or equivalent UI spec available for layout validation",
+    "Session-end definition for guest users agreed before executing SCN-010"
+  ],
+  "exit_criteria": [
+    "All P1 scenarios (SCN-001 through SCN-009) executed or formally deferred with documented reason",
+    "Every in-scope REQ-001 through REQ-009 covered by at least one scenario result",
+    "No open critical defects against P1 scenarios without documented waiver",
+    "Phase 1 ambiguities reflected in results or deferred items (error copy, tooltip text, notice format)",
+    "P2 scenarios SCN-010 through SCN-012 executed or deferred with reason"
+  ],
+  "resource_requirements": [
+    "QA tester with web checkout access",
+    "Logged-in test user credentials (placeholder accounts in test env)",
+    "Second browser or device profile for cross-session persistence (SCN-004)",
+    "Staging catalog SKUs with controllable price and inventory for SCN-006 and SCN-007",
+    "API access or dev tools to verify PROJ-118 persistence (SCN-011)",
+    "Reference to saved-for-later UI mockup attachment from user story"
+  ],
+  "schedule_estimate": "4-6 tester-days for P1 manual execution; +1-2 days for P2 integration and regression",
+  "risks_and_mitigations": [
+    "Guest session-end undefined (REQ-004) \u2014 mitigate: obtain product decision before SCN-010; defer P2 if blocked",
+    "Unspecified error and tooltip copy (REQ-005, REQ-007) \u2014 mitigate: validate behavior and presence of message, log copy gaps as minor defects or open questions",
+    "Price-change notice format undefined (REQ-006) \u2014 mitigate: test that notice appears and blocks add until dismissed; defer copy assertions",
+    "PROJ-099 blocks story \u2014 mitigate: confirm cart redesign branch/build includes Save for Later before testing",
+    "Backend/API dependency (PROJ-118) \u2014 mitigate: run SCN-011 early to catch persistence failures before UI-only passes",
+    "Cart total accuracy risk \u2014 mitigate: assert totals on every save/move scenario (SCN-003, SCN-009)"
+  ]
+}

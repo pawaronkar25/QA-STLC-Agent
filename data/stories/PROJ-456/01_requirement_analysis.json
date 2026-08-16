@@ -1,0 +1,72 @@
+{
+  "source_issue_key": "PROJ-456",
+  "testable_requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "description": "User can initiate an export of their order history from the Order History page.",
+      "source": "description (inferred, needs confirmation)",
+      "testability_notes": "UI entry point TBD \u2014 button vs menu per story note."
+    },
+    {
+      "requirement_id": "REQ-002",
+      "description": "Exported file is in CSV format.",
+      "source": "summary (inferred, needs confirmation)",
+      "testability_notes": null
+    },
+    {
+      "requirement_id": "REQ-003",
+      "description": "Each exported row or record includes order date.",
+      "source": "description (inferred, needs confirmation)",
+      "testability_notes": null
+    },
+    {
+      "requirement_id": "REQ-004",
+      "description": "Each exported row or record includes items ordered.",
+      "source": "description (inferred, needs confirmation)",
+      "testability_notes": "Item granularity undefined \u2014 single column vs multiple rows."
+    },
+    {
+      "requirement_id": "REQ-005",
+      "description": "Each exported row or record includes order total.",
+      "source": "description (inferred, needs confirmation)",
+      "testability_notes": null
+    },
+    {
+      "requirement_id": "REQ-006",
+      "description": "Each exported row or record includes order status.",
+      "source": "description (inferred, needs confirmation)",
+      "testability_notes": null
+    },
+    {
+      "requirement_id": "REQ-007",
+      "description": "Export includes only the authenticated user's own past orders.",
+      "source": "description (inferred, needs confirmation)",
+      "testability_notes": "Implied by 'their past orders'; auth boundary must be confirmed."
+    }
+  ],
+  "ambiguities_flagged": [
+    "Acceptance criteria absent \u2014 all requirements inferred from summary/description and need product/BA confirmation.",
+    "Export trigger UI undefined: button vs menu option (description).",
+    "CSV structure undefined: column order, headers, delimiter, multi-item representation (REQ-004).",
+    "Date/time format and timezone for order date not specified (REQ-003).",
+    "Behavior for users with zero orders or very large order history not specified.",
+    "Error handling undefined (network failure, partial export, timeout).",
+    "Components field empty \u2014 system surface assumed from Order History page reference only."
+  ],
+  "risk_areas": [
+    "Personal data export \u2014 labels: account, export; order history may contain PII (REQ-007).",
+    "Authorization boundary \u2014 user must not access other users' orders (REQ-007).",
+    "Large export / performance \u2014 unbounded order history could affect download size or server load.",
+    "Dependency on Order History page (PROJ-410 redesign) \u2014 UI entry point may change."
+  ],
+  "assumptions": [],
+  "out_of_scope": [
+    "Export formats other than CSV (not mentioned in story).",
+    "Order History page redesign scope beyond export entry point (PROJ-410).",
+    "Admin or bulk export across users (story is end-user 'their' orders only)."
+  ],
+  "dependencies": [
+    "PROJ-410 \u2014 Order History page redesign (linked issue, relates to).",
+    "Order History page must exist and be reachable for export entry point."
+  ]
+}

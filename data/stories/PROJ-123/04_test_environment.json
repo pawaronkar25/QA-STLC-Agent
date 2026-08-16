@@ -1,0 +1,64 @@
+{
+  "source_issue_key": "PROJ-123",
+  "environment_name": "staging",
+  "environment_url": "https://staging.example.com/cart",
+  "setup_steps": [
+    "Confirm PROJ-123 frontend build with Save for Later is deployed to staging (coordinate with PROJ-099 cart redesign branch if applicable).",
+    "Enable Save for Later feature flag in staging if gated (see configuration_details).",
+    "Verify PROJ-118 saved-items persistence API is reachable from staging web app.",
+    "Provision or reset logged-in test user qa-saveforlater@example.com \u2014 clear existing Saved for Later list (TC-005, TC-006).",
+    "Seed catalog test SKUs SKU-SFL-001 through SKU-SFL-007 with known prices and in-stock status.",
+    "Grant QA role access to staging catalog admin or test hooks for price/stock manipulation (TC-007, TC-008).",
+    "Prepare second browser profile or device for cross-session tests (TC-004).",
+    "Validate baseline cart page loads and checkout smoke path before P1 execution."
+  ],
+  "prerequisites": [
+    "Staging web checkout environment available (component: Web Checkout).",
+    "PROJ-118 backend saved-for-later persistence endpoint deployed and returning success for logged-in saves (linked issue).",
+    "Build containing PROJ-123 Save for Later UI merged or deployed to staging.",
+    "TBD \u2014 confirm with team: exact staging base URL and cart route if not staging.example.com.",
+    "QA access to staging catalog/inventory admin or approved test hooks to change SKU price (TC-007) and stock level (TC-008).",
+    "At least two browsers or one browser plus private window for TC-004 cross-session verification.",
+    "Design reference saved-for-later-mockup.png available for UI layout checks.",
+    "Guest session-end definition still unresolved \u2014 SCN-010/REQ-004 cases remain blocked; guest flows for TC-007 optional only."
+  ],
+  "configuration_details": {
+    "feature_flags": {
+      "save_for_later_enabled": "enabled (required for all TC-001 through TC-012)"
+    },
+    "api_endpoints": {
+      "cart_page": "https://staging.example.com/cart",
+      "saved_items_api": "PROJ-118 persistence endpoint (exact path \u2014 confirm with backend team)"
+    },
+    "browser_device_matrix": [
+      "Chrome (latest) \u2014 desktop (primary P1 UI execution)",
+      "Firefox (latest) \u2014 desktop (secondary cross-browser for TC-004)",
+      "Safari (latest) \u2014 desktop or mobile web (optional spot-check; mobile app out of scope)"
+    ],
+    "roles_required": [
+      "logged_in_shopper",
+      "guest_shopper",
+      "qa_catalog_admin"
+    ],
+    "mocks": []
+  },
+  "test_data_requirements": [
+    "Logged-in user: qa-saveforlater@example.com (password via team vault \u2014 not stored in artifact).",
+    "Guest session: use incognito with no login for guest-only checks in TC-007 if needed.",
+    "SKUs SKU-SFL-001..007: distinct products, in stock, known unit prices for cart total assertions (TC-002, TC-003, TC-010).",
+    "SKU-SFL-PRICE: item used for price-change test; baseline price recorded before save (TC-007).",
+    "SKU-SFL-OOS: item used for out-of-stock saved-item test (TC-008).",
+    "Five-item limit dataset: five distinct saved items plus one extra cart line for TC-005 and TC-006.",
+    "Reset procedure: API or admin tool to clear saved-items list for test user between limit tests."
+  ],
+  "validation_checklist": [
+    "Cart page loads at staging cart URL without errors.",
+    "Save for Later section visible when feature flag enabled.",
+    "Logged-in user qa-saveforlater@example.com can authenticate and add items to cart.",
+    "Saving one item returns success and item appears under Saved for Later (smoke for TC-001).",
+    "Network tab shows successful response from PROJ-118 saved-items API on save (TC-011 readiness).",
+    "Catalog admin or test hook can change price for SKU-SFL-PRICE (TC-007 readiness).",
+    "Catalog admin or test hook can set SKU-SFL-OOS to out of stock (TC-008 readiness).",
+    "Saved for Later list empty or reset for limit tests (TC-005, TC-006 readiness)."
+  ]
+}

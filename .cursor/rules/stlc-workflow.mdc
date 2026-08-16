@@ -1,0 +1,76 @@
+---
+description: STLC workflow — Jira fetch, phase skills, schema validation, credential safety
+alwaysApply: true
+---
+
+# STLC Workflow
+
+Follow these rules when fetching Jira stories or running any STLC phase in this project.
+
+## Fetch Jira data
+
+- **Always** run:
+  ```bash
+  python scripts/fetch_jira_story.py <ISSUE-KEY>
+  ```
+- **Never** write inline Jira REST API calls, ad-hoc `requests` to Jira, or custom fetch scripts for the same purpose.
+- **Never** read `.env` directly or ask the user to paste credentials into chat. Configuration is loaded by project scripts only.
+
+Output lands at `data/stories/<ISSUE-KEY>/00_user_story.json`.
+
+## Before each STLC phase
+
+1. Read `skills/stlc/skills.md` (orchestrator: phase order, artifacts, traceability).
+2. Read the **current phase** skill only:
+   - `skills/stlc/requirement-analysis/skills.md`
+   - `skills/stlc/test-planning/skills.md`
+   - `skills/stlc/test-case-development/skills.md`
+   - `skills/stlc/test-environment-setup/skills.md`
+   - `skills/stlc/test-execution/skills.md`
+   - `skills/stlc/test-closure/skills.md`
+3. Run **one phase at a time** unless the user explicitly asks otherwise.
+
+## Validate every phase output
+
+Before marking a phase complete, validate JSON against the matching Pydantic model in `scripts/schema.py` and save with `validate_and_save`:
+
+| Artifact | Model |
+|----------|--------|
+| `00_user_story.json` | `UserStory` |
+| `01_requirement_analysis.json` | `RequirementAnalysisOutput` |
+| `02_test_plan.json` | `TestPlanOutput` |
+| `03_test_cases.json` | `TestCaseDevelopmentOutput` |
+| `04_test_environment.json` | `TestEnvironmentSetupOutput` |
+| `05_test_execution.json` | `TestExecutionOutput` |
+| `06_test_closure.json` | `TestClosureOutput` |
+
+Do not treat a phase as done if validation fails or the artifact path/name is wrong. Use `save_story_artifact()` or `validate_and_save()` from `scripts/schema.py`. For CLI validation of existing files: `python scripts/validate_story_artifacts.py <ISSUE-KEY>`.
+
+## Zephyr Scale sync (user-initiated only)
+
+Zephyr Scale is a **shared team tool**. Push scripts must **never** run on the agent's own initiative — not immediately after Phase 3 or Phase 5, and not as a "helpful" follow-up.
+
+- **Never** run `push_test_cases_to_zephyr.py` or `push_results_to_zephyr.py` unless the user **explicitly asks in that turn** (e.g. "push this to Zephyr", "sync test cases now").
+- After **Phase 3** completes, you may briefly note that test cases are ready to push **if the user wants** — do **not** run the script, and do **not** ask a leading question implying it should run automatically.
+- After **Phase 5** completes with real results, you may note that results are ready to sync — same restrictions; do **not** push unless explicitly asked.
+- When the user **does** ask to push, confirm **which issue key** and **which sync** (test cases vs execution results) before running the script.
+
+When explicitly requested, use only these scripts (never inline Zephyr REST API calls):
+
+```bash
+python scripts/push_test_cases_to_zephyr.py <ISSUE-KEY>
+python scripts/push_results_to_zephyr.py <ISSUE-KEY>
+```
+
+- **Never** push results if `execution_results` is empty — the script refuses this; do not bypass it or fabricate outcomes.
+- **Never** read or echo `ZEPHYR_API_TOKEN` in chat.
+
+## Credentials and secrets
+
+- **Never** print, quote, summarize, or repeat the contents of `.env` in chat.
+- **Never** echo `JIRA_API_TOKEN`, passwords, or other credential values — including in error messages, logs shown to the user, or code snippets.
+- Refer to variable **names** only (e.g. "set `JIRA_API_TOKEN` in `.env`").
+
+## Traceability
+
+Do not fabricate requirements, test results, or metrics. Record gaps in the appropriate warnings, blocked, or open-items fields defined in the phase skills and schema.
